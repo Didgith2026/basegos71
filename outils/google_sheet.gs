@@ -1,5 +1,5 @@
 /**
- * BaseGOS71 WEB - réception du suivi des élèves dans Google Sheets.
+ * BaseGOTOPO WEB - réception du suivi des élèves dans Google Sheets.
  * À coller dans Extensions > Apps Script d'une feuille Google (voir GUIDE_GOOGLE_SHEETS.md), puis
  * Déployer > Nouveau déploiement > Application Web (exécuter en tant que : moi ; accès : tout le monde).
  *
