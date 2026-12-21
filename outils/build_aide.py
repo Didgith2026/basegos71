@@ -9,7 +9,19 @@ from pathlib import Path
 from PIL import Image
 
 RACINE = Path(__file__).resolve().parent.parent
-SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else RACINE.parent.parent / "Creation" / "Refonte" / "Aides"
+# Dossier des sources de BaseGOS71 (projet WinDev) : le site web n'est plus dans ce projet, on le cherche ici.
+# Autre emplacement : variable d'environnement BASEGOS71_CREATION (dossier « Creation »).
+import os
+def dossier_creation():
+    candidats = [os.environ.get("BASEGOS71_CREATION", ""),
+                 r"D:\LMBF\TEST WINDEV\BASEGOS71\Creation",
+                 str(RACINE.parent.parent / "Creation")]
+    for c in candidats:
+        if c and (Path(c) / "Refonte").is_dir():
+            return Path(c)
+    return Path(candidats[1])
+CREATION = dossier_creation()
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else CREATION / "Refonte" / "Aides"
 SORTIE = RACINE / "images" / "aide"
 SORTIE.mkdir(parents=True, exist_ok=True)
 n = 0

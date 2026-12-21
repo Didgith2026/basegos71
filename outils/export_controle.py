@@ -10,7 +10,19 @@ import csv, json, re
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-SRC = RACINE.parent.parent / "Creation" / "Refonte" / "questions.txt"
+# Dossier des sources de BaseGOS71 (projet WinDev) : le site web n'est plus dans ce projet, on le cherche ici.
+# Autre emplacement : variable d'environnement BASEGOS71_CREATION (dossier « Creation »).
+import os
+def dossier_creation():
+    candidats = [os.environ.get("BASEGOS71_CREATION", ""),
+                 r"D:\LMBF\TEST WINDEV\BASEGOS71\Creation",
+                 str(RACINE.parent.parent / "Creation")]
+    for c in candidats:
+        if c and (Path(c) / "Refonte").is_dir():
+            return Path(c)
+    return Path(candidats[1])
+CREATION = dossier_creation()
+SRC = CREATION / "Refonte" / "questions.txt"
 
 js = (RACINE / "js" / "questions.js").read_text(encoding="utf-8")
 themes = json.loads(re.search(r"window\.THEMES = (\[.*?\]);", js, re.S).group(1))

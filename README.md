@@ -77,8 +77,8 @@ le site ne contient que son empreinte SHA-256. Pour en choisir un autre : double
 
 ## Mettre à jour les questions ou le cours
 
-Sources lues par défaut : `..\..\Creation\Refonte\questions.txt` (+ `Images\`), `..\..\Creation\Refonte\Aides\` et
-`..\..\Creation\BASEGOS72026.pptx`. Python 3 avec Pillow.
+Sources lues par défaut : `D:\LMBF\TEST WINDEV\BASEGOS71\Creation\Refonte\questions.txt` (+ `Images\`), `...\Refonte\Aides\` et
+`...\Creation\BASEGOS72026.pptx` (autre emplacement : variable d'environnement `BASEGOS71_CREATION` = dossier `Creation`). Python 3 avec Pillow.
 
 | Quand | Commande (depuis ce dossier) |
 |---|---|
