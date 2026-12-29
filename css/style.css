@@ -40,7 +40,6 @@ button.cadre-image { cursor: zoom-in; }
 .abc:hover:not(:disabled) { background-image: url(../assets/abc1.png); }
 .abc:focus-visible { background-image: url(../assets/abc3.png); outline: none; }
 .abc:disabled { background-image: url(../assets/abc2.png); cursor: default; }
-.rond { width: 70px; height: 70px; display: block; pointer-events: none; }
 
 /* Presse-papiers : compteurs des bonnes réponses (vert) et des erreurs (jaune) */
 .pp { left: -4px; top: 152px; width: 129px; height: 190px; display: block; pointer-events: none; }

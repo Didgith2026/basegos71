@@ -18,13 +18,13 @@ barres grises du bas, coche « SUIVANT »), dans une scène de 1210 × 654 pixel
 | **C8 – Relever et implanter un ouvrage** | diapositive de présentation, compteurs (questions faites, erreurs, bonnes réponses), « Suivant » |
 | **Menu** | *Dossier ressource* · *Questions à choix multiple* · *Quitter* |
 | **Dossier ressource** | le PDF « Ouvrage de topographie » (`ressources/Ouvrage-topo.pdf`) |
-| **Question** (`FEN_QUESTION`) | consigne, question, illustration (clic = agrandir), réponses A / B / C, ronds vert / jaune, compteurs, mascotte AIDE, SUIVANT, « 01/115 » |
+| **Question** (`FEN_QUESTION`) | consigne, question, illustration (clic = agrandir), réponses A / B / C, compteurs, mascotte AIDE, SUIVANT, « 01/115 » |
 | **Aide** (`FEN_AIDE`) | l'image d'aide de la question (S71B1 à S71B24), FERMER |
 | **Fin de série** | note /20, bonnes réponses, erreurs, thèmes à revoir ; revoir les erreurs / recommencer / menu |
 | **Mon suivi** (en plus) | progression par thème, dernières séries, téléchargement CSV (clic sur les compteurs du menu ou « Mon suivi » en bas) |
 
-**Règles des questions** (identiques à BaseGOS71) : 115 questions dans un ordre aléatoire. Une bonne réponse rapporte 1 point (rond vert) et termine la question ;
-une mauvaise réponse est marquée d'un rond jaune et compte 1 erreur ; quand il ne reste que la bonne réponse, elle est affichée sans point. Au clavier : A, B, C, Entrée.
+**Règles des questions** (identiques à BaseGOS71) : 115 questions dans un ordre aléatoire. Un seul clic par question : une bonne réponse rapporte 1 point, une mauvaise compte 1 erreur.
+Les réponses sont mélangées (sauf « Donnez la lettre » ; « Aucune… » reste en dernier). Au clavier : A, B, C, Entrée.
 
 **Ajouts par rapport à l'application d'origine** (nécessaires à l'accès des élèves et au suivi) : identification, code d'accès, fenêtre « Mon suivi », espace formateur.
 Le **texte de la charte** est de moi (la fenêtre d'origine n'affichait aucun texte) : à adapter dans `js/app.js` (fonction `vueCharte`).

@@ -5,9 +5,8 @@
  * et envoi automatique des résultats vers Google Sheets.
  *
  * Reprend les règles de la fenêtre WinDev FEN_Question (BaseGOS71) :
- *  - bonne réponse : +1 bonne réponse, la question est terminée ;
- *  - mauvaise réponse : +1 erreur, le bouton est barré ; quand il ne reste plus que la bonne réponse,
- *    elle est affichée et la question est terminée SANS point ;
+ *  - un seul clic par question : +1 bonne réponse ou +1 erreur, puis « Suivant » ;
+ *  - les réponses sont mélangées (sauf « Donnez la lettre » ; « Aucune… » reste en dernier) ;
  *  - le bouton « Aide » ouvre la page de cours indiquée dans la colonne Aide de questions.txt.
  *
  * Suivi : pour chaque élève et chaque question, le site retient si elle a été faite, si la dernière réponse était
@@ -731,6 +730,16 @@
     if (location.hash === "#/qcm") route(); else location.hash = "#/qcm";
   }
 
+  function ordreReponses(q) {
+    const ordre = q.reponses.map((t, i) => i);
+    // « Donnez la lettre… » : les lettres renvoient à l'image, on ne mélange pas
+    if (q.reponses[0] === "A" && q.reponses[1] === "B") return ordre;
+    const fin = /^aucune/i.test(q.reponses[q.reponses.length - 1]) ? ordre.pop() : null;
+    const l = melanger(ordre);
+    if (fin !== null) l.push(fin);
+    return l;
+  }
+
   function vueQcm() {
     if (!etat) { location.hash = "#/"; return; }
     if (etat.fini || etat.idx >= etat.ids.length) { location.hash = "#/fin"; return; }
@@ -738,13 +747,15 @@
     const r = etat.res[q.id] || (etat.res[q.id] = { err: [], ok: false, fait: false });
     const nb = etat.ids.length;
 
-    const boutons = [], ronds = [];
-    const reps = q.reponses.flatMap((t, i) => {
+    // Ordre d'affichage des réponses, tiré une fois par question et gardé avec la série
+    if (!r.ordre) r.ordre = ordreReponses(q);
+    const boutons = [];
+    const reps = r.ordre.flatMap((orig, i) => {
+      const t = q.reponses[orig];
       const b = h("button", { class: "abc", type: "button", style: pos(1034, REPONSES_TOP[i]), "aria-label": "Réponse " + LETTRES[i], onclick: () => choisir(i) }, LETTRES[i]);
-      const rond = h("img", { class: "rond", src: "assets/rond_vert.png", alt: "", hidden: true, style: pos(1116, REPONSES_TOP[i]) });
-      boutons.push(b); ronds.push(rond);
+      boutons.push(b);
       // « Donnez la lettre… » : la réponse est la lettre elle-même, inutile de la répéter à côté du bouton
-      return [h("div", { class: "texte-rep", style: pos(573, REPONSES_TOP[i]) }, t === LETTRES[i] ? "" : t), b, rond];
+      return [h("div", { class: "texte-rep", style: pos(573, REPONSES_TOP[i]) }, t === LETTRES[i] ? "" : t), b];
     });
     const nbVert = h("div", { class: "nb", style: pos(59, 191) });
     const nbJaune = h("div", { class: "nb", style: pos(59, 264) });
@@ -754,30 +765,22 @@
     const compteur = barre("b3 ctr", pos2(etat.idx + 1) + "/" + nb);
 
     function peindre() {
-      boutons.forEach((b, i) => {
-        const faux = r.err.includes(i);
-        const juste = r.fait && i === q.bonne && (r.ok || r.err.length >= q.reponses.length - 1);
-        b.disabled = r.fait || faux;
-        ronds[i].hidden = !(faux || juste);
-        ronds[i].src = juste ? "assets/rond_vert.png" : "assets/rond_jaune.png";
-      });
+      boutons.forEach((b) => { b.disabled = r.fait; });
       const t = totaux();
       nbVert.textContent = t.ok || "";
       nbJaune.textContent = t.ko || "";
       suivant.hidden = !r.fait;
-      if (aide) aide.hidden = r.fait;
     }
-    function choisir(i) {
-      if (r.fait || r.err.includes(i)) return;
-      if (i === q.bonne) { r.ok = true; r.fait = true; }
-      else {
-        r.err.push(i);
-        // il ne reste plus que la bonne réponse : on la montre, sans point
-        if (r.err.length >= q.reponses.length - 1) { r.ok = false; r.fait = true; }
-      }
+    function choisir(pos) {
+      if (r.fait) return;
+      const i = r.ordre[pos];          // rang de la réponse dans le fichier des questions
+      r.fait = true;
+      r.ok = i === q.bonne;
+      if (!r.ok) r.err.push(i);
       sauver();
       peindre();
-      if (r.fait) { enregistreQuestion(q, r); suivant.focus({ preventScroll: true }); }
+      enregistreQuestion(q, r);
+      suivant.focus({ preventScroll: true });
     }
     function suite() {
       etat.idx++;
